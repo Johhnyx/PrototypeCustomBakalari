@@ -1,1 +1,121 @@
+/* Timetable wrapper */
+.timetable .tt-top{
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:12px;
+}
+.tt-sub{
+  color: var(--muted);
+  font-weight: 900;
+  font-size: 12px;
+  margin-top: 2px;
+}
+.tt-badge{
+  display:inline-block;
+  padding:6px 10px;
+  border-radius:999px;
+  border:1px solid var(--border);
+  background: rgba(255,255,255,0.06);
+  color: var(--muted);
+  font-weight: 900;
+  font-size: 12px;
+}
 
+/* Grid */
+.tt-grid{
+  display:grid;
+  grid-template-columns: 44px repeat(5, minmax(120px, 1fr));
+  gap:10px;
+}
+@media (max-width: 900px){
+  .tt-grid{
+    overflow:auto;
+    grid-template-columns: 44px repeat(5, 150px);
+    padding-bottom: 6px;
+  }
+}
+
+.tt-corner{ height:44px; }
+
+.tt-h{
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:10px;
+  background: rgba(255,255,255,0.04);
+  text-align:center;
+  font-weight: 900;
+}
+.tt-h span{
+  display:block;
+  font-size: 11px;
+  font-weight: 900;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+.tt-day{
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:10px 0;
+  text-align:center;
+  font-weight: 900;
+  color: var(--muted);
+  background: rgba(255,255,255,0.03);
+}
+
+/* Cells */
+.tt-cell{
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:10px;
+  background: rgba(255,255,255,0.04);
+  box-shadow: 0 2px 10px var(--shadow);
+  position: relative;
+  overflow: hidden;
+}
+.tt-subj{ font-weight: 900; letter-spacing: .2px; }
+.tt-room{ font-weight: 900; color: var(--muted); font-size: 12px; margin-top: 4px; }
+.tt-note{ font-weight: 900; color: var(--muted); font-size: 11px; margin-top: 8px; }
+
+.tt-empty{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color: var(--muted);
+  font-weight: 900;
+  background: rgba(255,255,255,0.02);
+}
+
+/* -------------- Special states -------------- */
+
+/* Akce školy – vždy světle zelená (jako tvůj bar) */
+.tt-event{
+  border-color: rgba(59,181,74,0.35);
+  background: rgba(59,181,74,0.16);
+}
+
+/* Suplování – barva dle theme (viz proměnné níž) */
+.tt-subst{
+  border-color: var(--substBorder);
+  background: var(--substBg);
+}
+
+/* Theme-specific substitution colors */
+body{ /* default (light) */
+  --substBg: rgba(255, 80, 80, 0.14);
+  --substBorder: rgba(255, 80, 80, 0.30);
+}
+body.theme-dark{
+  --substBg: rgba(255, 80, 80, 0.14);
+  --substBorder: rgba(255, 80, 80, 0.30);
+}
+body.theme-loona{
+  --substBg: rgba(255, 46, 166, 0.18);
+  --substBorder: rgba(255, 46, 166, 0.36);
+}
+body.theme-sobokill{
+  --substBg: rgba(212, 175, 55, 0.18);
+  --substBorder: rgba(212, 175, 55, 0.34);
+}
