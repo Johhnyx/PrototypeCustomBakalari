@@ -301,7 +301,6 @@
       box-shadow: 0 6px 18px rgba(0,0,0,0.18);
     }
 
-    /* topline: class left, room right */
     .tt-topline{
       display:flex;
       justify-content:space-between;
@@ -315,7 +314,6 @@
     .tt-topline .cls{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
     .tt-topline .room{ white-space:nowrap; opacity: 0.95; }
 
-    /* SUBJECT: unified theme color */
     .tt-subj{
       font-weight: 1000;
       letter-spacing: .2px;
@@ -350,7 +348,6 @@
       box-shadow: none;
     }
 
-    /* states */
     .tt-event{
       border-color: var(--eventBorder);
       background: var(--eventBg);
@@ -376,20 +373,6 @@
         ),
         var(--cancelBg);
       box-shadow: 0 0 0 1px var(--cancelBorder) inset, 0 0 24px rgba(255,0,60,0.28);
-    }
-
-    .tt-tag{
-      position:absolute;
-      top:8px;
-      right:8px;
-      font-size:10px;
-      font-weight:1000;
-      color: var(--muted);
-      border:1px solid var(--border);
-      background: rgba(255,255,255,0.12);
-      padding:3px 7px;
-      border-radius:999px;
-      pointer-events:none;
     }
 
     /* Tooltip */
@@ -476,7 +459,7 @@
 
       <div class="tt-grid" id="ttGrid" style="--cols: 7;"></div>
 
-      <p class="hint">Legenda: zelená = akce školy • theme = suplování • červená šrafovaná = odpadlo</p>
+      <p class="hint">Legenda: zelená = akce • theme = suplování • červená šrafovaná = odpadlo</p>
     </div>
 
     <div class="footer">© 2026 All rights reserved • Version 1.2.27</div>
@@ -545,8 +528,12 @@
     ],
   };
 
+  // Mark types:
+  // - event: show "Akce" in cell, details (note) in tooltip
+  // - subst: keep subject, but mark as substitution via background/border
+  // - cancel: cancelled
   const MARKS = [
-    { day:"Mon", idx:2, type:"event", title:"Akce školy", room:"Aula", note:"Workshop" },
+    { day:"Mon", idx:2, type:"event", title:"Akce", room:"Aula", note:"Workshop" },
     { day:"Mon", idx:1, type:"subst", note:"supl: PRH → KLE" },
     { day:"Fri", idx:4, type:"cancel", note:"ODPADLO" },
   ];
@@ -602,7 +589,7 @@
       <div class="t-row"><div class="k">Učebna</div><div class="v">${data.room || "-"}</div></div>
       <div class="t-row"><div class="k">Učitel</div><div class="v">${data.teacher || "-"}</div></div>
       ${data.type ? `<div class="t-row"><div class="k">Typ</div><div class="v">${data.type}</div></div>` : ``}
-      ${data.note ? `<div class="t-row"><div class="k">Pozn.</div><div class="v">${data.note}</div></div>` : ``}
+      ${data.note ? `<div class="t-row"><div class="k">Popis</div><div class="v">${data.note}</div></div>` : ``}
     `;
   }
 
@@ -652,20 +639,23 @@
         }
 
         let type = "";
-        if (mark?.type === "event") { cell.classList.add("tt-event"); type = "Akce školy"; }
+        if (mark?.type === "event") { cell.classList.add("tt-event"); type = "Akce"; }
         if (mark?.type === "subst") { cell.classList.add("tt-subst"); type = "Suplování"; }
         if (mark?.type === "cancel") { cell.classList.add("tt-cancel"); type = "Odpadlo"; }
 
-        if (mark?.type){
-          const tag = document.createElement("div");
-          tag.className = "tt-tag";
-          tag.textContent = (mark.type === "event") ? "AKCE" : (mark.type === "subst") ? "SUPL" : "ODPADLO";
-          cell.appendChild(tag);
-        }
+        // displayed content
+        const subj =
+          (mark?.type === "event") ? (mark.title || "Akce")
+          : (base?.subj || "");
 
-        const subj = (mark?.type === "event") ? (mark.title || "Akce") : (base?.subj || "");
-        const room = (mark?.type === "event") ? (mark.room || "") : (base?.room || "");
-        const teacher = (mark?.type === "event") ? "" : (base?.teacher || "");
+        const room =
+          (mark?.type === "event") ? (mark.room || "")
+          : (base?.room || "");
+
+        const teacher =
+          (mark?.type === "event") ? ""
+          : (base?.teacher || "");
+
         const note = mark?.note || "";
 
         const topline = document.createElement("div");
@@ -683,12 +673,14 @@
         teacherEl.textContent = teacher;
         cell.appendChild(teacherEl);
 
-        if (note && mark?.type !== "cancel"){
-          const noteEl = document.createElement("div");
-          noteEl.className = "tt-note";
-          noteEl.textContent = note;
-          cell.appendChild(noteEl);
-        }
+        // NOTE is now only in tooltip for future source (we keep it hidden in cell)
+        // If you ever want it visible again, uncomment below:
+        // if (note && mark?.type !== "cancel"){
+        //   const noteEl = document.createElement("div");
+        //   noteEl.className = "tt-note";
+        //   noteEl.textContent = note;
+        //   cell.appendChild(noteEl);
+        // }
 
         const now = new Date();
         const tdata = {
