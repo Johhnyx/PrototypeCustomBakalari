@@ -1,44 +1,622 @@
-<div class="block timetable">
-  <div class="tt-top">
-    <div>
-      <div class="rowTitle">Rozvrh</div>
-      <div class="tt-sub">5A • Týdenní přehled</div>
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>School Progress</title>
+
+  <style>
+    /* =========================
+       THEMES via CSS variables
+       ========================= */
+    body{
+      --bg:#f4f4f4;
+      --card:#ffffff;
+      --text:#222;
+      --muted:#666;
+      --shadow: rgba(0,0,0,0.06);
+      --linebg:#e0e0e0;
+      --green:#3bb54a;
+      --orange:#ff9800;
+
+      --btn:#111;
+      --btnText:#fff;
+
+      --badge:#eee;
+      --badgeLive:#e8f5e9;
+      --badgeFree:#fff3cd;
+      --badgeErr:#fdecea;
+
+      --border:#eee;
+
+      --accent:#ff2ea6;
+      --accent2:#ff5fd1;
+      --glow: rgba(255,46,166,0.45);
+
+      --bgImage: none;
+      --bgOverlay: linear-gradient(180deg, rgba(0,0,0,0.0), rgba(0,0,0,0.0));
+
+      /* substitution colors (default = light) */
+      --substBg: rgba(255, 80, 80, 0.14);
+      --substBorder: rgba(255, 80, 80, 0.30);
+    }
+
+    /* Dark theme (tvoje původní) */
+    body.theme-dark{
+      --bg:#0f1115;
+      --card:#171a21;
+      --text:#e7e9ee;
+      --muted:#a6acb8;
+      --shadow: rgba(0,0,0,0.35);
+      --linebg:#2a2f3a;
+
+      --btn:#e7e9ee;
+      --btnText:#111;
+
+      --badge:#232836;
+      --badgeLive:#1f3a2a;
+      --badgeFree:#3a311f;
+      --badgeErr:#3a1f23;
+
+      --border:#2a2f3a;
+
+      --substBg: rgba(255, 80, 80, 0.14);
+      --substBorder: rgba(255, 80, 80, 0.30);
+    }
+
+    /* Loona theme */
+    body.theme-loona{
+      --bg:#08060b;
+      --card: rgba(18, 12, 22, 0.78);
+      --text:#ffe9f6;
+      --muted:#d7a6c4;
+      --shadow: rgba(0,0,0,0.55);
+      --linebg: rgba(255, 70, 190, 0.18);
+
+      --btn:#ff2ea6;
+      --btnText:#120812;
+
+      --badge: rgba(255, 46, 166, 0.18);
+      --badgeLive: rgba(0, 255, 170, 0.12);
+      --badgeFree: rgba(255, 190, 60, 0.16);
+      --badgeErr: rgba(255, 80, 80, 0.16);
+
+      --border: rgba(255, 70, 190, 0.20);
+
+      --accent:#ff2ea6;
+      --accent2:#ff6bd8;
+      --glow: rgba(255,46,166,0.55);
+
+      --bgImage: url("loona.png");
+      --bgOverlay: linear-gradient(180deg, rgba(8,6,11,0.78), rgba(8,6,11,0.92));
+
+      --substBg: rgba(255, 46, 166, 0.18);
+      --substBorder: rgba(255, 46, 166, 0.36);
+    }
+
+    /* SOBOKILL theme */
+    body.theme-sobokill{
+      --bg:#070604;
+      --card: rgba(18, 14, 8, 0.82);
+      --text:#fff3dc;
+      --muted:#d2b98b;
+      --shadow: rgba(0,0,0,0.60);
+      --linebg: rgba(212, 175, 55, 0.18);
+
+      --btn:#d4af37;
+      --btnText:#1a1206;
+
+      --badge: rgba(212,175,55,0.16);
+      --badgeLive: rgba(0, 210, 160, 0.12);
+      --badgeFree: rgba(255,190,60,0.16);
+      --badgeErr: rgba(255,80,80,0.16);
+
+      --border: rgba(212,175,55,0.22);
+
+      --accent:#d4af37;
+      --accent2:#f1d07a;
+      --glow: rgba(212,175,55,0.40);
+
+      --bgImage: url("sobokill.png");
+      --bgOverlay: linear-gradient(180deg, rgba(7,6,4,0.76), rgba(7,6,4,0.92));
+
+      --substBg: rgba(212, 175, 55, 0.18);
+      --substBorder: rgba(212, 175, 55, 0.34);
+    }
+
+    /* =========================
+       BASE
+       ========================= */
+    *{ box-sizing:border-box; }
+    body{
+      font-family: Arial, sans-serif;
+      margin:0;
+      padding:24px;
+      color:var(--text);
+      background:
+        var(--bgOverlay),
+        var(--bgImage),
+        radial-gradient(1200px 700px at 15% 15%, rgba(255,46,166,0.14), transparent 55%),
+        radial-gradient(900px 600px at 85% 20%, rgba(255,95,209,0.12), transparent 60%),
+        radial-gradient(1000px 650px at 30% 90%, rgba(212,175,55,0.10), transparent 60%),
+        var(--bg);
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      transition: background .2s ease, color .2s ease;
+    }
+
+    .wrap{ max-width:1080px; margin:0 auto; }
+    h1{
+      margin:0 0 14px 0;
+      text-align:center;
+      font-weight:900;
+      letter-spacing:0.2px;
+      text-shadow: 0 0 0 transparent;
+    }
+    body.theme-loona h1,
+    body.theme-sobokill h1{
+      text-shadow: 0 0 18px var(--glow);
+    }
+
+    .topbar{
+      display:flex;
+      align-items:center;
+      justify-content:flex-end;
+      margin-bottom:12px;
+      gap:10px;
+    }
+    .btn{
+      border:none;
+      padding:10px 12px;
+      border-radius:10px;
+      background:var(--btn);
+      color:var(--btnText);
+      font-weight:900;
+      cursor:pointer;
+      white-space:nowrap;
+      box-shadow: 0 0 0 transparent;
+    }
+    body.theme-loona .btn,
+    body.theme-sobokill .btn{
+      box-shadow: 0 0 18px var(--glow);
+    }
+
+    .block{
+      background:var(--card);
+      padding:16px 16px 12px;
+      border-radius:12px;
+      margin:12px 0;
+      border: 1px solid var(--border);
+      box-shadow:0 2px 10px var(--shadow);
+      backdrop-filter: blur(10px);
+    }
+
+    .rowTitle{
+      margin:0 0 10px 0;
+      font-size:18px;
+      font-weight:900;
+      color: var(--text);
+    }
+    body.theme-loona .rowTitle{ color: var(--accent2); }
+    body.theme-sobokill .rowTitle{ color: var(--accent2); }
+
+    .hint{ margin:10px 0 0 0; color:var(--muted); font-size:13px; line-height:1.35; }
+    .hidden{ display:none; }
+
+    .field{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      margin:10px 0 6px;
+      font-weight:900;
+    }
+    select{
+      padding:8px 10px;
+      border-radius:10px;
+      border:1px solid var(--border);
+      background: transparent;
+      color: var(--text);
+      font-weight:900;
+      outline:none;
+    }
+
+    .toggle{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      margin:8px 0;
+      font-weight:900;
+    }
+
+    .footer{
+      margin-top: 18px;
+      padding: 14px 0 2px;
+      text-align: center;
+      color: var(--muted);
+      font-weight: 900;
+      font-size: 12px;
+      letter-spacing: .2px;
+      user-select: none;
+    }
+
+    /* =========================
+       Fancy timetable
+       ========================= */
+    .timetable .tt-top{
+      display:flex;
+      align-items:flex-end;
+      justify-content:space-between;
+      gap:12px;
+      margin-bottom:12px;
+    }
+    .tt-sub{
+      color: var(--muted);
+      font-weight: 900;
+      font-size: 12px;
+      margin-top: 2px;
+    }
+    .tt-badge{
+      display:inline-block;
+      padding:6px 10px;
+      border-radius:999px;
+      border:1px solid var(--border);
+      background: rgba(255,255,255,0.06);
+      color: var(--muted);
+      font-weight: 900;
+      font-size: 12px;
+    }
+
+    .tt-grid{
+      display:grid;
+      grid-template-columns: 48px repeat(var(--cols), minmax(120px, 1fr));
+      gap:10px;
+    }
+    @media (max-width: 900px){
+      .tt-grid{
+        overflow:auto;
+        grid-template-columns: 48px repeat(var(--cols), 150px);
+        padding-bottom: 6px;
+      }
+    }
+
+    .tt-corner{ height:44px; }
+
+    .tt-h{
+      border:1px solid var(--border);
+      border-radius:12px;
+      padding:10px;
+      background: rgba(255,255,255,0.04);
+      text-align:center;
+      font-weight: 900;
+    }
+    .tt-h span{
+      display:block;
+      font-size: 11px;
+      font-weight: 900;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .tt-day{
+      border:1px solid var(--border);
+      border-radius:12px;
+      padding:10px 0;
+      text-align:center;
+      font-weight: 900;
+      color: var(--muted);
+      background: rgba(255,255,255,0.03);
+    }
+
+    .tt-cell{
+      border:1px solid var(--border);
+      border-radius:14px;
+      padding:10px;
+      background: rgba(255,255,255,0.04);
+      box-shadow: 0 2px 10px var(--shadow);
+      position: relative;
+      overflow: hidden;
+      min-height: 66px;
+    }
+    .tt-subj{ font-weight: 900; letter-spacing: .2px; }
+    .tt-room{ font-weight: 900; color: var(--muted); font-size: 12px; margin-top: 4px; }
+    .tt-note{ font-weight: 900; color: var(--muted); font-size: 11px; margin-top: 8px; }
+
+    .tt-empty{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color: var(--muted);
+      font-weight: 900;
+      background: rgba(255,255,255,0.02);
+      box-shadow: none;
+    }
+
+    /* Akce školy – vždy světle zelená */
+    .tt-event{
+      border-color: rgba(59,181,74,0.35);
+      background: rgba(59,181,74,0.16);
+    }
+
+    /* Suplování – barva dle theme */
+    .tt-subst{
+      border-color: var(--substBorder);
+      background: var(--substBg);
+    }
+
+    /* malý “corner tag” v buňce */
+    .tt-tag{
+      position:absolute;
+      top:8px;
+      right:8px;
+      font-size:10px;
+      font-weight:900;
+      color: var(--muted);
+      border:1px solid var(--border);
+      background: rgba(255,255,255,0.06);
+      padding:3px 7px;
+      border-radius:999px;
+    }
+  </style>
+</head>
+
+<body class="theme-dark">
+  <div class="wrap">
+    <h1>School Progress</h1>
+
+    <div class="topbar">
+      <button id="settingsBtn" class="btn" type="button">Nastavení ⚙️</button>
     </div>
-    <div class="tt-meta">
-      <span class="tt-badge">Aktualizováno: 23.02.2026 10:32</span>
+
+    <div id="settingsPanel" class="block hidden">
+      <div class="rowTitle">Nastavení</div>
+
+      <div class="field">
+        <span>Theme</span>
+        <select id="themeSelect" aria-label="Theme">
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+          <option value="loona">Loona</option>
+          <option value="sobokill">SOBOKILL</option>
+        </select>
+      </div>
+
+      <label class="toggle">
+        <input type="checkbox" id="toggleTimetable" checked />
+        <span>Zobrazit rozvrh</span>
+      </label>
+
+      <p class="hint">Pozn.: Tohle je návrh designu rozvrhu. Data jsou zatím lokální demo.</p>
     </div>
+
+    <!-- Fancy timetable block -->
+    <div id="timetableBlock" class="block timetable">
+      <div class="tt-top">
+        <div>
+          <div class="rowTitle">Rozvrh</div>
+          <div class="tt-sub" id="ttSub">5A • Týdenní přehled</div>
+        </div>
+        <div class="tt-meta">
+          <span class="tt-badge" id="ttUpdated">Aktualizováno: —</span>
+        </div>
+      </div>
+
+      <div class="tt-grid" id="ttGrid" style="--cols: 7;"></div>
+
+      <p class="hint">Legenda: <b>zelená</b> = akce školy, <b>theme barva</b> = suplování.</p>
+    </div>
+
+    <div class="footer">© 2026 All rights reserved • Version 1.2.27</div>
   </div>
 
-  <div class="tt-grid">
-    <!-- header row -->
-    <div class="tt-corner"></div>
-    <div class="tt-h">1<br><span>07:55–08:40</span></div>
-    <div class="tt-h">2<br><span>08:50–09:35</span></div>
-    <div class="tt-h">3<br><span>09:50–10:35</span></div>
-    <div class="tt-h">4<br><span>10:45–11:30</span></div>
-    <div class="tt-h">5<br><span>11:35–12:20</span></div>
+<script>
+  // ---------- Demo timetable data ----------
+  const TIMES = [
+    {start:"07:55", end:"08:40"},
+    {start:"08:50", end:"09:35"},
+    {start:"09:50", end:"10:35"},
+    {start:"10:45", end:"11:30"},
+    {start:"11:35", end:"12:20"},
+    {start:"12:50", end:"13:35"},
+    {start:"13:40", end:"14:25"},
+  ];
 
-    <!-- Monday -->
-    <div class="tt-day">Po</div>
-    <div class="tt-cell">
-      <div class="tt-subj">SWA</div>
-      <div class="tt-room">UČ10</div>
-    </div>
-    <div class="tt-cell tt-subst">
-      <div class="tt-subj">MAT</div>
-      <div class="tt-room">UČ11</div>
-      <div class="tt-note">supl: RYB → KLE</div>
-    </div>
-    <div class="tt-cell tt-event">
-      <div class="tt-subj">Akce školy</div>
-      <div class="tt-room">Aula</div>
-    </div>
-    <div class="tt-cell tt-empty">—</div>
-    <div class="tt-cell">
-      <div class="tt-subj">NEJ</div>
-      <div class="tt-room">UČ21</div>
-    </div>
+  // Basic lessons
+  const SCHEDULE = {
+    Mon: [
+      {subj:"MAT", room:"UČ10"},
+      {subj:"NEJ", room:"UČ11"},
+      {subj:"OBN", room:"UČ10"},
+      {subj:"EKO", room:"UČ11"},
+      {subj:"VYT", room:"UČ10"},
+      {subj:"NEJ", room:"UČ21"},
+      {subj:"MAT", room:"UČ9"},
+    ],
+    Tue: [
+      {subj:"KAJ", room:"UČ10"},
+      {subj:"PSK", room:"UČ10"},
+      {subj:"ZPG", room:"UČ10"},
+      {subj:"ZPG", room:"UČ10"},
+      {subj:"ČJL", room:"UČ10"},
+      {subj:"ČJL", room:"UČ10"},
+      {subj:"ELT", room:"UČ9"},
+    ],
+    Wed: [
+      {subj:"NEJ", room:"UČ10"},
+      {subj:"MAT", room:"UČ10"},
+      {subj:"VYA", room:"UČ10"},
+      {subj:"ELT", room:"UČ10"},
+      {subj:"SWA", room:"UČ10"},
+      {subj:"ANJ", room:"UČ14"},
+      {subj:"ANJ", room:"UČ14"},
+    ],
+    Thu: [
+      {subj:"VYT", room:"UČ10"},
+      {subj:"VYA", room:"UČ10"},
+      {subj:"ANJ", room:"UČ2"},
+      {subj:"VYA", room:"UČ13"},
+      null,
+      {subj:"TVY", room:"TV3"},
+      {subj:"TVY", room:"TV3"},
+    ],
+    Fri: [
+      {subj:"SWA", room:"UČ10"},
+      {subj:"SWA", room:"UČ10"},
+      {subj:"ČJL", room:"UČ10"},
+      {subj:"PSK", room:"UČ10"},
+      {subj:"ČJL", room:"UČ20"},
+      null,
+      null,
+    ],
+  };
 
-    <!-- další dny... -->
-  </div>
-</div>
+  // Fancy flags (demo): event + substitution
+  // type: "event" or "subst"
+  // You can mark any cell by day+idx
+  const MARKS = [
+    { day:"Mon", idx:2, type:"event", title:"Akce školy", room:"Aula" },
+    { day:"Mon", idx:1, type:"subst", note:"supl: RYB → KLE" },
+    { day:"Wed", idx:4, type:"subst", note:"supl: učebna změna" },
+  ];
+
+  // ---------- UI ----------
+  const $ = (id) => document.getElementById(id);
+
+  function applyTheme(theme){
+    const body = document.body;
+    body.classList.remove("theme-light","theme-dark","theme-loona","theme-sobokill");
+    body.classList.add("theme-" + theme);
+    localStorage.setItem("sp_theme", theme);
+    const sel = $("themeSelect");
+    if (sel) sel.value = theme;
+  }
+
+  function initSettings(){
+    const btn = $("settingsBtn");
+    const panel = $("settingsPanel");
+    const toggleTT = $("toggleTimetable");
+    const ttBlock = $("timetableBlock");
+    const themeSelect = $("themeSelect");
+
+    btn.addEventListener("click", () => panel.classList.toggle("hidden"));
+    toggleTT.addEventListener("change", () => ttBlock.classList.toggle("hidden", !toggleTT.checked));
+    themeSelect.addEventListener("change", () => applyTheme(themeSelect.value));
+
+    const saved = localStorage.getItem("sp_theme") || "dark";
+    applyTheme(saved);
+  }
+
+  function two(n){ return String(n).padStart(2,"0"); }
+  function formatDateCZ(d){
+    return `${two(d.getDate())}.${two(d.getMonth()+1)}.${d.getFullYear()} ${two(d.getHours())}:${two(d.getMinutes())}`;
+  }
+
+  function getMark(day, idx){
+    return MARKS.find(m => m.day===day && m.idx===idx) || null;
+  }
+
+  function renderTimetable(){
+    const grid = $("ttGrid");
+    const cols = TIMES.length;
+    grid.style.setProperty("--cols", cols);
+
+    // clear
+    grid.innerHTML = "";
+
+    // header
+    const corner = document.createElement("div");
+    corner.className = "tt-corner";
+    grid.appendChild(corner);
+
+    TIMES.forEach((t, i) => {
+      const h = document.createElement("div");
+      h.className = "tt-h";
+      h.innerHTML = `${i+1}<br><span>${t.start}–${t.end}</span>`;
+      grid.appendChild(h);
+    });
+
+    const dayOrder = [
+      {key:"Mon", label:"Po"},
+      {key:"Tue", label:"Út"},
+      {key:"Wed", label:"St"},
+      {key:"Thu", label:"Čt"},
+      {key:"Fri", label:"Pá"},
+    ];
+
+    for (const d of dayOrder){
+      const dayCell = document.createElement("div");
+      dayCell.className = "tt-day";
+      dayCell.textContent = d.label;
+      grid.appendChild(dayCell);
+
+      for (let i=0;i<cols;i++){
+        const base = (SCHEDULE[d.key] && SCHEDULE[d.key][i]) ? SCHEDULE[d.key][i] : null;
+        const mark = getMark(d.key, i);
+
+        const cell = document.createElement("div");
+        cell.className = "tt-cell";
+
+        if (!base && !mark){
+          cell.classList.add("tt-empty");
+          cell.textContent = "—";
+          grid.appendChild(cell);
+          continue;
+        }
+
+        // apply mark types
+        if (mark && mark.type === "event") cell.classList.add("tt-event");
+        if (mark && mark.type === "subst") cell.classList.add("tt-subst");
+
+        // optional tag
+        if (mark && mark.type){
+          const tag = document.createElement("div");
+          tag.className = "tt-tag";
+          tag.textContent = mark.type === "event" ? "AKCE" : "SUPL";
+          cell.appendChild(tag);
+        }
+
+        // content
+        if (mark && mark.type === "event"){
+          const subj = document.createElement("div");
+          subj.className = "tt-subj";
+          subj.textContent = mark.title || "Akce školy";
+          cell.appendChild(subj);
+
+          const room = document.createElement("div");
+          room.className = "tt-room";
+          room.textContent = mark.room || "";
+          cell.appendChild(room);
+        } else {
+          const subj = document.createElement("div");
+          subj.className = "tt-subj";
+          subj.textContent = base ? base.subj : (mark.title || "—");
+          cell.appendChild(subj);
+
+          const room = document.createElement("div");
+          room.className = "tt-room";
+          room.textContent = base && base.room ? base.room : "";
+          cell.appendChild(room);
+        }
+
+        if (mark && mark.note){
+          const note = document.createElement("div");
+          note.className = "tt-note";
+          note.textContent = mark.note;
+          cell.appendChild(note);
+        }
+
+        grid.appendChild(cell);
+      }
+    }
+
+    $("ttUpdated").textContent = "Aktualizováno: " + formatDateCZ(new Date());
+  }
+
+  function boot(){
+    initSettings();
+    renderTimetable();
+  }
+  document.addEventListener("DOMContentLoaded", boot);
+</script>
+</body>
+</html>
