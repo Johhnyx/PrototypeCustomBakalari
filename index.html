@@ -3,125 +3,123 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>School Progress</title>
+  <title>School Progress – Timetable mock</title>
 
   <style>
     /* =========================
-       THEMES via CSS variables
+       THEMES (Light/Dark/Loona/Sobokill)
        ========================= */
     body{
       --bg:#f4f4f4;
       --card:#ffffff;
       --text:#222;
       --muted:#666;
-      --shadow: rgba(0,0,0,0.06);
-      --linebg:#e0e0e0;
-      --green:#3bb54a;
-      --orange:#ff9800;
+      --border:#e8e8e8;
+      --shadow: rgba(0,0,0,0.08);
 
-      --btn:#111;
-      --btnText:#fff;
+      /* timetable palette */
+      --ttPanel:#3a3a3a;
+      --ttPanel2:#2f2f2f;
+      --ttHeader:#3f93c9;     /* blue like screenshot */
+      --ttHeaderText:#eaf6ff;
+      --ttDayText:#28b7e8;    /* cyan for MON/TUE... */
+      --ttCell:#3b3b3b;       /* dark cell background */
+      --ttCellBorder:#2a2a2a;
+      --ttCellText:#e9eef2;
 
-      --badge:#eee;
-      --badgeLive:#e8f5e9;
-      --badgeFree:#fff3cd;
-      --badgeErr:#fdecea;
+      /* subject colors (approx like screenshot) */
+      --subjBlue:#24b7e8;
+      --subjOrange:#ff9f1a;
+      --subjRed:#d7262b;
 
-      --border:#eee;
+      /* state colors (saturated) */
+      --eventBg: rgba(59,181,74,0.75);
+      --eventBorder: rgba(59,181,74,1);
 
-      --accent:#ff2ea6;
-      --accent2:#ff5fd1;
-      --glow: rgba(255,46,166,0.45);
+      /* substitution depends on theme (set below) */
+      --substBg: rgba(255, 60, 120, 0.78);
+      --substBorder: rgba(255, 60, 120, 1);
+      --substGlow: rgba(255, 60, 120, 0.55);
 
-      --bgImage: none;
+      --cancelBg: rgba(255, 45, 45, 0.78);
+      --cancelBorder: rgba(255, 45, 45, 1);
+      --cancelGlow: rgba(255, 45, 45, 0.55);
+
+      --bgImage:none;
       --bgOverlay: linear-gradient(180deg, rgba(0,0,0,0.0), rgba(0,0,0,0.0));
-
-      /* substitution colors (default = light) */
-      --substBg: rgba(255, 80, 80, 0.14);
-      --substBorder: rgba(255, 80, 80, 0.30);
     }
 
-    /* Dark theme (tvoje původní) */
     body.theme-dark{
       --bg:#0f1115;
       --card:#171a21;
       --text:#e7e9ee;
       --muted:#a6acb8;
-      --shadow: rgba(0,0,0,0.35);
-      --linebg:#2a2f3a;
-
-      --btn:#e7e9ee;
-      --btnText:#111;
-
-      --badge:#232836;
-      --badgeLive:#1f3a2a;
-      --badgeFree:#3a311f;
-      --badgeErr:#3a1f23;
-
       --border:#2a2f3a;
+      --shadow: rgba(0,0,0,0.45);
 
-      --substBg: rgba(255, 80, 80, 0.14);
-      --substBorder: rgba(255, 80, 80, 0.30);
+      --ttPanel:#3a3a3a;
+      --ttPanel2:#2f2f2f;
+      --ttHeader:#3f93c9;
+      --ttHeaderText:#eaf6ff;
+      --ttDayText:#28b7e8;
+      --ttCell:#3b3b3b;
+      --ttCellBorder:#232323;
+      --ttCellText:#e9eef2;
+
+      /* Light/Dark: substitution = saturated pink/red */
+      --substBg: rgba(255, 60, 120, 0.78);
+      --substBorder: rgba(255, 60, 120, 1);
+      --substGlow: rgba(255, 60, 120, 0.55);
     }
 
-    /* Loona theme */
     body.theme-loona{
       --bg:#08060b;
       --card: rgba(18, 12, 22, 0.78);
       --text:#ffe9f6;
       --muted:#d7a6c4;
-      --shadow: rgba(0,0,0,0.55);
-      --linebg: rgba(255, 70, 190, 0.18);
-
-      --btn:#ff2ea6;
-      --btnText:#120812;
-
-      --badge: rgba(255, 46, 166, 0.18);
-      --badgeLive: rgba(0, 255, 170, 0.12);
-      --badgeFree: rgba(255, 190, 60, 0.16);
-      --badgeErr: rgba(255, 80, 80, 0.16);
-
       --border: rgba(255, 70, 190, 0.20);
+      --shadow: rgba(0,0,0,0.60);
 
-      --accent:#ff2ea6;
-      --accent2:#ff6bd8;
-      --glow: rgba(255,46,166,0.55);
+      --ttPanel:#3a3a3a;
+      --ttPanel2:#2f2f2f;
+      --ttHeader:#3f93c9;
+      --ttHeaderText:#eaf6ff;
+      --ttDayText:#28b7e8;
+      --ttCell:#3b3b3b;
+      --ttCellBorder:#232323;
+      --ttCellText:#e9eef2;
+
+      --substBg: rgba(255, 46, 166, 0.80);
+      --substBorder: rgba(255, 46, 166, 1);
+      --substGlow: rgba(255, 46, 166, 0.60);
 
       --bgImage: url("loona.png");
       --bgOverlay: linear-gradient(180deg, rgba(8,6,11,0.78), rgba(8,6,11,0.92));
-
-      --substBg: rgba(255, 46, 166, 0.18);
-      --substBorder: rgba(255, 46, 166, 0.36);
     }
 
-    /* SOBOKILL theme */
     body.theme-sobokill{
       --bg:#070604;
       --card: rgba(18, 14, 8, 0.82);
       --text:#fff3dc;
       --muted:#d2b98b;
-      --shadow: rgba(0,0,0,0.60);
-      --linebg: rgba(212, 175, 55, 0.18);
-
-      --btn:#d4af37;
-      --btnText:#1a1206;
-
-      --badge: rgba(212,175,55,0.16);
-      --badgeLive: rgba(0, 210, 160, 0.12);
-      --badgeFree: rgba(255,190,60,0.16);
-      --badgeErr: rgba(255,80,80,0.16);
-
       --border: rgba(212,175,55,0.22);
+      --shadow: rgba(0,0,0,0.60);
 
-      --accent:#d4af37;
-      --accent2:#f1d07a;
-      --glow: rgba(212,175,55,0.40);
+      --ttPanel:#3a3a3a;
+      --ttPanel2:#2f2f2f;
+      --ttHeader:#3f93c9;
+      --ttHeaderText:#eaf6ff;
+      --ttDayText:#28b7e8;
+      --ttCell:#3b3b3b;
+      --ttCellBorder:#232323;
+      --ttCellText:#e9eef2;
+
+      --substBg: rgba(212, 175, 55, 0.78);
+      --substBorder: rgba(212, 175, 55, 1);
+      --substGlow: rgba(212, 175, 55, 0.60);
 
       --bgImage: url("sobokill.png");
       --bgOverlay: linear-gradient(180deg, rgba(7,6,4,0.76), rgba(7,6,4,0.92));
-
-      --substBg: rgba(212, 175, 55, 0.18);
-      --substBorder: rgba(212, 175, 55, 0.34);
     }
 
     /* =========================
@@ -129,87 +127,66 @@
        ========================= */
     *{ box-sizing:border-box; }
     body{
-      font-family: Arial, sans-serif;
       margin:0;
       padding:24px;
-      color:var(--text);
+      font-family: Arial, sans-serif;
+      color: var(--text);
       background:
         var(--bgOverlay),
         var(--bgImage),
+        radial-gradient(1000px 650px at 30% 90%, rgba(212,175,55,0.10), transparent 60%),
         radial-gradient(1200px 700px at 15% 15%, rgba(255,46,166,0.14), transparent 55%),
         radial-gradient(900px 600px at 85% 20%, rgba(255,95,209,0.12), transparent 60%),
-        radial-gradient(1000px 650px at 30% 90%, rgba(212,175,55,0.10), transparent 60%),
         var(--bg);
       background-size: cover;
       background-position: center;
       background-attachment: fixed;
-      transition: background .2s ease, color .2s ease;
     }
 
-    .wrap{ max-width:1080px; margin:0 auto; }
+    .wrap{ max-width: 1180px; margin:0 auto; }
+
     h1{
       margin:0 0 14px 0;
       text-align:center;
-      font-weight:900;
-      letter-spacing:0.2px;
-      text-shadow: 0 0 0 transparent;
-    }
-    body.theme-loona h1,
-    body.theme-sobokill h1{
-      text-shadow: 0 0 18px var(--glow);
+      font-weight: 900;
+      letter-spacing: 0.2px;
     }
 
     .topbar{
       display:flex;
-      align-items:center;
       justify-content:flex-end;
-      margin-bottom:12px;
       gap:10px;
-    }
-    .btn{
-      border:none;
-      padding:10px 12px;
-      border-radius:10px;
-      background:var(--btn);
-      color:var(--btnText);
-      font-weight:900;
-      cursor:pointer;
-      white-space:nowrap;
-      box-shadow: 0 0 0 transparent;
-    }
-    body.theme-loona .btn,
-    body.theme-sobokill .btn{
-      box-shadow: 0 0 18px var(--glow);
+      margin-bottom: 12px;
     }
 
+    .btn{
+      border:none;
+      border-radius: 10px;
+      padding:10px 12px;
+      font-weight: 900;
+      cursor:pointer;
+      background: #111;
+      color: #fff;
+    }
+    body.theme-dark .btn{ background: #e7e9ee; color:#111; }
+    body.theme-loona .btn{ background: #ff2ea6; color:#120812; box-shadow: 0 0 18px rgba(255,46,166,0.55); }
+    body.theme-sobokill .btn{ background: #d4af37; color:#1a1206; box-shadow: 0 0 18px rgba(212,175,55,0.45); }
+
     .block{
-      background:var(--card);
-      padding:16px 16px 12px;
-      border-radius:12px;
-      margin:12px 0;
+      background: var(--card);
       border: 1px solid var(--border);
-      box-shadow:0 2px 10px var(--shadow);
+      border-radius: 12px;
+      padding: 16px;
+      box-shadow: 0 2px 12px var(--shadow);
       backdrop-filter: blur(10px);
     }
 
-    .rowTitle{
-      margin:0 0 10px 0;
-      font-size:18px;
-      font-weight:900;
-      color: var(--text);
-    }
-    body.theme-loona .rowTitle{ color: var(--accent2); }
-    body.theme-sobokill .rowTitle{ color: var(--accent2); }
-
-    .hint{ margin:10px 0 0 0; color:var(--muted); font-size:13px; line-height:1.35; }
     .hidden{ display:none; }
 
     .field{
-      display:flex;
-      align-items:center;
-      gap:10px;
-      margin:10px 0 6px;
-      font-weight:900;
+      display:flex; align-items:center; gap:10px;
+      margin: 10px 0 8px;
+      font-weight: 900;
     }
     select{
       padding:8px 10px;
@@ -217,145 +194,266 @@
       border:1px solid var(--border);
       background: transparent;
       color: var(--text);
-      font-weight:900;
+      font-weight: 900;
       outline:none;
     }
 
-    .toggle{
-      display:flex;
-      align-items:center;
-      gap:10px;
-      margin:8px 0;
-      font-weight:900;
-    }
-
-    .footer{
-      margin-top: 18px;
-      padding: 14px 0 2px;
-      text-align: center;
-      color: var(--muted);
-      font-weight: 900;
-      font-size: 12px;
-      letter-spacing: .2px;
-      user-select: none;
-    }
-
     /* =========================
-       Fancy timetable
+       Timetable – screenshot-like style
        ========================= */
-    .timetable .tt-top{
-      display:flex;
-      align-items:flex-end;
-      justify-content:space-between;
-      gap:12px;
-      margin-bottom:12px;
+    .tt-shell{ padding: 0; overflow:hidden; }
+
+    .tt-top{
+      background: var(--ttPanel);
+      padding: 14px 16px;
+      text-align:center;
+      position: relative;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
     }
-    .tt-sub{
-      color: var(--muted);
+    .tt-top .title{
       font-weight: 900;
-      font-size: 12px;
-      margin-top: 2px;
+      letter-spacing: 0.8px;
+      color: var(--ttDayText);
+      font-size: 22px;
     }
-    .tt-badge{
-      display:inline-block;
-      padding:6px 10px;
-      border-radius:999px;
-      border:1px solid var(--border);
-      background: rgba(255,255,255,0.06);
-      color: var(--muted);
+    .tt-top .subtitle{
+      margin-top: 6px;
       font-weight: 900;
-      font-size: 12px;
+      color: var(--ttHeaderText);
+      opacity: 0.95;
     }
 
     .tt-grid{
       display:grid;
-      grid-template-columns: 48px repeat(var(--cols), minmax(120px, 1fr));
-      gap:10px;
+      grid-template-columns: 140px repeat(var(--cols), minmax(128px, 1fr));
+      border-top: 1px solid rgba(255,255,255,0.06);
+      background: var(--ttPanel2);
     }
-    @media (max-width: 900px){
+
+    @media (max-width: 980px){
       .tt-grid{
         overflow:auto;
-        grid-template-columns: 48px repeat(var(--cols), 150px);
-        padding-bottom: 6px;
+        display:grid;
+        grid-template-columns: 140px repeat(var(--cols), 160px);
       }
     }
 
-    .tt-corner{ height:44px; }
+    /* Header cells */
+    .tt-h-left{
+      background: #9a9a9a;
+      border-right: 2px solid rgba(0,0,0,0.35);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-weight: 900;
+      color: #f5f5f5;
+      min-height: 82px;
+      user-select:none;
+    }
 
     .tt-h{
-      border:1px solid var(--border);
-      border-radius:12px;
-      padding:10px;
-      background: rgba(255,255,255,0.04);
+      background: var(--ttHeader);
+      color: var(--ttHeaderText);
       text-align:center;
+      padding: 10px 6px;
+      border-right: 2px solid rgba(0,0,0,0.30);
+      border-bottom: 2px solid rgba(0,0,0,0.35);
       font-weight: 900;
+      min-height: 82px;
+      user-select:none;
     }
-    .tt-h span{
-      display:block;
-      font-size: 11px;
-      font-weight: 900;
-      color: var(--muted);
-      margin-top: 4px;
-    }
+    .tt-h .n{ font-size: 30px; line-height: 1; }
+    .tt-h .t{ margin-top: 8px; font-size: 16px; opacity: 0.95; }
 
+    /* Day column */
     .tt-day{
-      border:1px solid var(--border);
-      border-radius:12px;
-      padding:10px 0;
+      background: #4a4a4a;
+      border-right: 2px solid rgba(0,0,0,0.35);
+      border-bottom: 2px solid rgba(0,0,0,0.35);
+      padding: 14px 12px;
+      min-height: 110px;
+      user-select:none;
+    }
+    .tt-day .dow{
+      color: var(--ttDayText);
+      font-weight: 900;
+      font-size: 34px;
+      line-height: 1;
+      letter-spacing: 0.5px;
+    }
+    .tt-day .date{
+      margin-top: 12px;
+      color: #f0f0f0;
+      font-weight: 900;
+      font-size: 22px;
+      opacity: 0.95;
+    }
+
+    /* Lesson cell base */
+    .tt-cell{
+      background: var(--ttCell);
+      border-right: 2px solid rgba(0,0,0,0.30);
+      border-bottom: 2px solid rgba(0,0,0,0.35);
+      min-height: 110px;
+      position: relative;
+      padding: 10px 10px 8px;
+      color: var(--ttCellText);
+      cursor: default;
+    }
+
+    /* Top mini row like screenshot: "DE3A" left + "uč10" right */
+    .tt-mini{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      font-weight: 900;
+      opacity: 0.95;
+      font-size: 16px;
+      letter-spacing: 0.3px;
+      color: #bfefff;
+    }
+    .tt-mini .room{
+      color: #eaeaea;
+      opacity: 0.90;
+    }
+
+    .tt-subj{
+      margin-top: 18px;
       text-align:center;
       font-weight: 900;
-      color: var(--muted);
-      background: rgba(255,255,255,0.03);
+      font-size: 44px;
+      letter-spacing: 1px;
+      line-height: 1;
     }
 
-    .tt-cell{
-      border:1px solid var(--border);
-      border-radius:14px;
-      padding:10px;
-      background: rgba(255,255,255,0.04);
-      box-shadow: 0 2px 10px var(--shadow);
-      position: relative;
-      overflow: hidden;
-      min-height: 66px;
+    .tt-teacher{
+      margin-top: 12px;
+      text-align:center;
+      font-weight: 900;
+      font-size: 18px;
+      color: #f1f1f1;
+      opacity: 0.95;
+      letter-spacing: 0.6px;
     }
-    .tt-subj{ font-weight: 900; letter-spacing: .2px; }
-    .tt-room{ font-weight: 900; color: var(--muted); font-size: 12px; margin-top: 4px; }
-    .tt-note{ font-weight: 900; color: var(--muted); font-size: 11px; margin-top: 8px; }
 
+    /* Subject color variants (you can map per subject) */
+    .subj-blue  .tt-subj{ color: var(--subjBlue); }
+    .subj-orange .tt-subj{ color: var(--subjOrange); }
+    .subj-red   .tt-subj{ color: var(--subjRed); }
+
+    /* Empty cell */
     .tt-empty{
       display:flex;
       align-items:center;
       justify-content:center;
-      color: var(--muted);
       font-weight: 900;
-      background: rgba(255,255,255,0.02);
-      box-shadow: none;
+      color: rgba(255,255,255,0.35);
+      font-size: 22px;
     }
 
-    /* Akce školy – vždy světle zelená */
+    /* Selected/active highlight (optional like screenshot) */
+    .tt-focus{
+      outline: 3px solid #2cc0ff;
+      outline-offset: -3px;
+    }
+
+    /* EVENT – saturated green */
     .tt-event{
-      border-color: rgba(59,181,74,0.35);
-      background: rgba(59,181,74,0.16);
+      background: var(--eventBg);
+      box-shadow: inset 0 0 0 3px var(--eventBorder), 0 0 18px rgba(59,181,74,0.35);
     }
+    .tt-event .tt-mini{ color: rgba(10,40,20,0.85); }
+    .tt-event .tt-mini .room{ color: rgba(10,40,20,0.75); }
+    .tt-event .tt-subj{ color: rgba(10,40,20,0.92); }
+    .tt-event .tt-teacher{ color: rgba(10,40,20,0.75); }
 
-    /* Suplování – barva dle theme */
+    /* SUBSTITUTION – saturated theme color */
     .tt-subst{
-      border-color: var(--substBorder);
-      background: var(--substBg);
+      box-shadow: inset 0 0 0 3px var(--substBorder), 0 0 18px var(--substGlow);
     }
 
-    /* malý “corner tag” v buňce */
+    /* CANCELLED – saturated red + stripes */
+    .tt-cancel{
+      background:
+        repeating-linear-gradient(
+          135deg,
+          rgba(255,255,255,0.08) 0px,
+          rgba(255,255,255,0.08) 10px,
+          rgba(0,0,0,0.00) 10px,
+          rgba(0,0,0,0.00) 20px
+        ),
+        var(--cancelBg);
+      box-shadow: inset 0 0 0 3px var(--cancelBorder), 0 0 18px var(--cancelGlow);
+    }
+
+    /* Tag top-right for states */
     .tt-tag{
       position:absolute;
       top:8px;
       right:8px;
-      font-size:10px;
-      font-weight:900;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: .6px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      color: rgba(0,0,0,0.85);
+      background: rgba(255,255,255,0.92);
+      border: 1px solid rgba(0,0,0,0.10);
+      user-select:none;
+    }
+
+    /* Tooltip */
+    .tt-tip{
+      position: fixed;
+      z-index: 9999;
+      min-width: 260px;
+      max-width: 340px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(20, 20, 26, 0.92);
+      color: #f3f5f7;
+      box-shadow: 0 10px 35px rgba(0,0,0,0.45);
+      backdrop-filter: blur(10px);
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity .12s ease, transform .12s ease;
+      font-weight: 900;
+    }
+    body.theme-dark .tt-tip,
+    body.theme-loona .tt-tip,
+    body.theme-sobokill .tt-tip{
+      background: rgba(10, 10, 14, 0.92);
+      border-color: rgba(255,255,255,0.10);
+    }
+
+    .tt-tip.show{ opacity: 1; transform: translateY(0); }
+
+    .tt-tip .h{
+      font-size: 13px;
+      letter-spacing: .4px;
+      opacity: 0.9;
+      margin-bottom: 8px;
+      color: #cfe9ff;
+    }
+    .tt-tip .row{
+      display:flex;
+      justify-content:space-between;
+      gap:12px;
+      font-size: 12px;
+      margin: 5px 0;
+      opacity: 0.95;
+    }
+    .tt-tip .k{ color: rgba(255,255,255,0.75); }
+    .tt-tip .v{ color: rgba(255,255,255,0.95); text-align:right; }
+
+    .footer{
+      margin-top: 18px;
+      text-align:center;
       color: var(--muted);
-      border:1px solid var(--border);
-      background: rgba(255,255,255,0.06);
-      padding:3px 7px;
-      border-radius:999px;
+      font-weight: 900;
+      font-size: 12px;
     }
   </style>
 </head>
@@ -365,11 +463,11 @@
     <h1>School Progress</h1>
 
     <div class="topbar">
-      <button id="settingsBtn" class="btn" type="button">Nastavení ⚙️</button>
+      <button class="btn" id="settingsBtn" type="button">Nastavení ⚙️</button>
     </div>
 
     <div id="settingsPanel" class="block hidden">
-      <div class="rowTitle">Nastavení</div>
+      <div style="font-weight:900; font-size:18px; margin-bottom:8px;">Nastavení</div>
 
       <div class="field">
         <span>Theme</span>
@@ -381,36 +479,32 @@
         </select>
       </div>
 
-      <label class="toggle">
-        <input type="checkbox" id="toggleTimetable" checked />
-        <span>Zobrazit rozvrh</span>
-      </label>
-
-      <p class="hint">Pozn.: Tohle je návrh designu rozvrhu. Data jsou zatím lokální demo.</p>
+      <div class="hint">
+        Hover myší na kostku = detail (hodina, čas, učebna, učitel, poznámka…). Na mobilu tap.
+      </div>
     </div>
 
-    <!-- Fancy timetable block -->
-    <div id="timetableBlock" class="block timetable">
+    <!-- Timetable mock -->
+    <div class="block tt-shell">
       <div class="tt-top">
-        <div>
-          <div class="rowTitle">Rozvrh</div>
-          <div class="tt-sub" id="ttSub">5A • Týdenní přehled</div>
-        </div>
-        <div class="tt-meta">
-          <span class="tt-badge" id="ttUpdated">Aktualizováno: —</span>
-        </div>
+        <div class="title">CURRENT WEEK</div>
+        <div class="subtitle" id="weekLabel">23 – 27.2. 2026</div>
       </div>
 
-      <div class="tt-grid" id="ttGrid" style="--cols: 7;"></div>
-
-      <p class="hint">Legenda: <b>zelená</b> = akce školy, <b>theme barva</b> = suplování.</p>
+      <div class="tt-grid" id="ttGrid" style="--cols:7;"></div>
     </div>
 
     <div class="footer">© 2026 All rights reserved • Version 1.2.27</div>
   </div>
 
+  <!-- tooltip -->
+  <div class="tt-tip" id="ttTip"></div>
+
 <script>
-  // ---------- Demo timetable data ----------
+  // ---------- Demo data (upravíš jak chceš) ----------
+  const CLASS_NAME = "DE3A";
+  const WEEK_LABEL = "23 – 27.2. 2026";
+
   const TIMES = [
     {start:"07:55", end:"08:40"},
     {start:"08:50", end:"09:35"},
@@ -421,65 +515,72 @@
     {start:"13:40", end:"14:25"},
   ];
 
-  // Basic lessons
+  // denní datum (jen pro design)
+  const DAYS = [
+    {key:"Mon", label:"MON", date:"23.2."},
+    {key:"Tue", label:"TUE", date:"24.2."},
+    {key:"Wed", label:"WED", date:"25.2."},
+    {key:"Thu", label:"THU", date:"26.2."},
+    {key:"Fri", label:"FRI", date:"27.2."},
+  ];
+
+  // lesson: subj, room, teacher, subjColor ("blue"/"orange"/"red"), optional
   const SCHEDULE = {
     Mon: [
-      {subj:"MAT", room:"UČ10"},
-      {subj:"NEJ", room:"UČ11"},
-      {subj:"OBN", room:"UČ10"},
-      {subj:"EKO", room:"UČ11"},
-      {subj:"VYT", room:"UČ10"},
-      {subj:"NEJ", room:"UČ21"},
-      {subj:"MAT", room:"UČ9"},
+      {subj:"MAT", room:"uč10", teacher:"BUP", color:"red"},
+      {subj:"NEJ", room:"uč11", teacher:"PRH", color:"orange"},
+      {subj:"OBN", room:"uč10", teacher:"ZYJ", color:"orange"},
+      {subj:"EKO", room:"uč11", teacher:"FRP", color:"orange"},
+      {subj:"VYT", room:"uč10", teacher:"KIN", color:"orange"},
+      {subj:"NEJ", room:"uč21", teacher:"PRH", color:"blue"},
+      {subj:"ČJL", room:"uč9",  teacher:"BAP", color:"red"},
     ],
     Tue: [
-      {subj:"KAJ", room:"UČ10"},
-      {subj:"PSK", room:"UČ10"},
-      {subj:"ZPG", room:"UČ10"},
-      {subj:"ZPG", room:"UČ10"},
-      {subj:"ČJL", room:"UČ10"},
-      {subj:"ČJL", room:"UČ10"},
-      {subj:"ELT", room:"UČ9"},
+      {subj:"KAJ", room:"uč2",  teacher:"BUI", color:"blue"},
+      {subj:"PSK", room:"VT1",  teacher:"KOO", color:"blue"},
+      {subj:"ZPG", room:"uč10", teacher:"KUO", color:"blue"},
+      {subj:"ZPG", room:"uč10", teacher:"KUO", color:"blue"},
+      {subj:"ČJL", room:"uč10", teacher:"BAP", color:"blue"},
+      {subj:"ČJL", room:"uč10", teacher:"BAP", color:"blue"},
+      {subj:"ELT", room:"uč10", teacher:"CAJ", color:"blue"},
     ],
     Wed: [
-      {subj:"NEJ", room:"UČ10"},
-      {subj:"MAT", room:"UČ10"},
-      {subj:"VYA", room:"UČ10"},
-      {subj:"ELT", room:"UČ10"},
-      {subj:"SWA", room:"UČ10"},
-      {subj:"ANJ", room:"UČ14"},
-      {subj:"ANJ", room:"UČ14"},
+      {subj:"AŠK", room:"", teacher:"", color:"orange"},
+      {subj:"AŠK", room:"", teacher:"", color:"orange"},
+      {subj:"AŠK", room:"", teacher:"", color:"orange"},
+      {subj:"ELT", room:"uč10", teacher:"CAJ", color:"blue"},
+      {subj:"SWA", room:"uč10", teacher:"CAJ", color:"blue"},
+      {subj:"ANJ", room:"uč11", teacher:"KLE", color:"red"},
+      {subj:"ANJ", room:"uč10", teacher:"KLE", color:"red"},
     ],
     Thu: [
-      {subj:"VYT", room:"UČ10"},
-      {subj:"VYA", room:"UČ10"},
-      {subj:"ANJ", room:"UČ2"},
-      {subj:"VYA", room:"UČ13"},
+      {subj:"VYT", room:"uč10", teacher:"KIN", color:"orange"},
+      {subj:"VYA", room:"uč10", teacher:"KOO", color:"blue"},
+      {subj:"ANJ", room:"uč2",  teacher:"KLM", color:"red"},
+      {subj:"VYA", room:"uč13", teacher:"KOO", color:"blue"},
       null,
-      {subj:"TVY", room:"TV3"},
-      {subj:"TVY", room:"TV3"},
+      {subj:"TVY", room:"TV3", teacher:"PRM", color:"blue"},
+      {subj:"TVY", room:"TV3", teacher:"PRM", color:"blue"},
     ],
     Fri: [
-      {subj:"SWA", room:"UČ10"},
-      {subj:"SWA", room:"UČ10"},
-      {subj:"ČJL", room:"UČ10"},
-      {subj:"PSK", room:"UČ10"},
-      {subj:"ČJL", room:"UČ20"},
+      {subj:"SWA", room:"uč10", teacher:"CAJ", color:"blue"},
+      {subj:"SWA", room:"uč10", teacher:"CAJ", color:"blue"},
+      {subj:"ČJL", room:"uč10", teacher:"BAP", color:"red"},
+      {subj:"PSK", room:"uč10", teacher:"KOO", color:"blue"},
+      {subj:"ČJL", room:"uč20", teacher:"BAP", color:"red"},
       null,
       null,
     ],
   };
 
-  // Fancy flags (demo): event + substitution
-  // type: "event" or "subst"
-  // You can mark any cell by day+idx
+  // MARKS: event/subst/cancel with high visibility
   const MARKS = [
-    { day:"Mon", idx:2, type:"event", title:"Akce školy", room:"Aula" },
-    { day:"Mon", idx:1, type:"subst", note:"supl: RYB → KLE" },
-    { day:"Wed", idx:4, type:"subst", note:"supl: učebna změna" },
+    { day:"Mon", idx:4, type:"subst", note:"supl: KIN → PRH" },
+    { day:"Wed", idx:0, type:"event", title:"Akce školy", note:"Workshop / přednáška" },
+    { day:"Fri", idx:4, type:"cancel", note:"ODPADLO" },
   ];
 
-  // ---------- UI ----------
+  // ---------- helpers ----------
   const $ = (id) => document.getElementById(id);
 
   function applyTheme(theme){
@@ -492,129 +593,234 @@
   }
 
   function initSettings(){
-    const btn = $("settingsBtn");
-    const panel = $("settingsPanel");
-    const toggleTT = $("toggleTimetable");
-    const ttBlock = $("timetableBlock");
-    const themeSelect = $("themeSelect");
-
-    btn.addEventListener("click", () => panel.classList.toggle("hidden"));
-    toggleTT.addEventListener("change", () => ttBlock.classList.toggle("hidden", !toggleTT.checked));
-    themeSelect.addEventListener("change", () => applyTheme(themeSelect.value));
+    $("settingsBtn").addEventListener("click", () => $("settingsPanel").classList.toggle("hidden"));
+    $("themeSelect").addEventListener("change", () => applyTheme($("themeSelect").value));
 
     const saved = localStorage.getItem("sp_theme") || "dark";
     applyTheme(saved);
-  }
-
-  function two(n){ return String(n).padStart(2,"0"); }
-  function formatDateCZ(d){
-    return `${two(d.getDate())}.${two(d.getMonth()+1)}.${d.getFullYear()} ${two(d.getHours())}:${two(d.getMinutes())}`;
   }
 
   function getMark(day, idx){
     return MARKS.find(m => m.day===day && m.idx===idx) || null;
   }
 
-  function renderTimetable(){
+  function subjClass(color){
+    if (color === "orange") return "subj-orange";
+    if (color === "red") return "subj-red";
+    return "subj-blue";
+  }
+
+  function formatTip(data){
+    const {dayLabel, dateLabel, period, time, cls, subj, room, teacher, type, note} = data;
+    const typeMap = {
+      normal:"Normální",
+      subst:"Suplování",
+      event:"Akce školy",
+      cancel:"Odpadlo"
+    };
+
+    return `
+      <div class="h">${dayLabel} • ${dateLabel}</div>
+      <div class="row"><div class="k">Hodina</div><div class="v">${period}</div></div>
+      <div class="row"><div class="k">Čas</div><div class="v">${time}</div></div>
+      <div class="row"><div class="k">Třída</div><div class="v">${cls || "—"}</div></div>
+      <div class="row"><div class="k">Předmět</div><div class="v">${subj || "—"}</div></div>
+      <div class="row"><div class="k">Učebna</div><div class="v">${room || "—"}</div></div>
+      <div class="row"><div class="k">Učitel</div><div class="v">${teacher || "—"}</div></div>
+      <div class="row"><div class="k">Typ</div><div class="v">${typeMap[type] || "—"}</div></div>
+      ${note ? `<div class="row"><div class="k">Poznámka</div><div class="v">${note}</div></div>` : ``}
+    `;
+  }
+
+  // ---------- tooltip logic ----------
+  const tip = $("ttTip");
+  let tipPinned = false;
+
+  function showTip(html){
+    tip.innerHTML = html;
+    tip.classList.add("show");
+  }
+  function hideTip(){
+    if (tipPinned) return;
+    tip.classList.remove("show");
+  }
+  function moveTip(clientX, clientY){
+    const pad = 14;
+    const w = tip.offsetWidth || 320;
+    const h = tip.offsetHeight || 160;
+
+    let x = clientX + pad;
+    let y = clientY + pad;
+
+    if (x + w + 8 > window.innerWidth) x = clientX - w - pad;
+    if (y + h + 8 > window.innerHeight) y = clientY - h - pad;
+
+    tip.style.left = x + "px";
+    tip.style.top = y + "px";
+  }
+
+  function bindTooltip(cellEl, tipData){
+    // desktop hover
+    cellEl.addEventListener("mouseenter", (e) => {
+      if (tipPinned) return;
+      showTip(formatTip(tipData));
+      moveTip(e.clientX, e.clientY);
+    });
+    cellEl.addEventListener("mousemove", (e) => {
+      if (tipPinned) return;
+      moveTip(e.clientX, e.clientY);
+    });
+    cellEl.addEventListener("mouseleave", () => hideTip());
+
+    // mobile / click: pin tooltip
+    cellEl.addEventListener("click", (e) => {
+      e.preventDefault();
+      tipPinned = !tipPinned;
+      if (tipPinned){
+        showTip(formatTip(tipData));
+        moveTip(e.clientX || (window.innerWidth/2), e.clientY || (window.innerHeight/2));
+      } else {
+        tip.classList.remove("show");
+      }
+    });
+  }
+
+  window.addEventListener("scroll", () => { if (!tipPinned) tip.classList.remove("show"); }, {passive:true});
+  window.addEventListener("keydown", (e) => {
+    if (e.key === "Escape"){
+      tipPinned = false;
+      tip.classList.remove("show");
+    }
+  });
+  document.addEventListener("click", (e) => {
+    // click outside tooltip/cells to unpin
+    if (!tipPinned) return;
+    const isTip = e.target.closest("#ttTip");
+    const isCell = e.target.closest(".tt-cell");
+    if (!isTip && !isCell){
+      tipPinned = false;
+      tip.classList.remove("show");
+    }
+  });
+
+  // ---------- render timetable ----------
+  function render(){
+    $("weekLabel").textContent = WEEK_LABEL;
+
     const grid = $("ttGrid");
     const cols = TIMES.length;
     grid.style.setProperty("--cols", cols);
-
-    // clear
     grid.innerHTML = "";
 
-    // header
-    const corner = document.createElement("div");
-    corner.className = "tt-corner";
-    grid.appendChild(corner);
+    // top-left header (calendar icon area in screenshot)
+    const leftH = document.createElement("div");
+    leftH.className = "tt-h-left";
+    leftH.textContent = "";
+    grid.appendChild(leftH);
 
+    // hour headers
     TIMES.forEach((t, i) => {
       const h = document.createElement("div");
       h.className = "tt-h";
-      h.innerHTML = `${i+1}<br><span>${t.start}–${t.end}</span>`;
+      h.innerHTML = `<div class="n">${i+1}</div><div class="t">${t.start} - ${t.end}</div>`;
       grid.appendChild(h);
     });
 
-    const dayOrder = [
-      {key:"Mon", label:"Po"},
-      {key:"Tue", label:"Út"},
-      {key:"Wed", label:"St"},
-      {key:"Thu", label:"Čt"},
-      {key:"Fri", label:"Pá"},
-    ];
-
-    for (const d of dayOrder){
+    // rows
+    for (const d of DAYS){
       const dayCell = document.createElement("div");
       dayCell.className = "tt-day";
-      dayCell.textContent = d.label;
+      dayCell.innerHTML = `<div class="dow">${d.label}</div><div class="date">${d.date}</div>`;
       grid.appendChild(dayCell);
 
       for (let i=0;i<cols;i++){
-        const base = (SCHEDULE[d.key] && SCHEDULE[d.key][i]) ? SCHEDULE[d.key][i] : null;
+        const lesson = (SCHEDULE[d.key] && SCHEDULE[d.key][i]) ? SCHEDULE[d.key][i] : null;
         const mark = getMark(d.key, i);
 
         const cell = document.createElement("div");
         cell.className = "tt-cell";
 
-        if (!base && !mark){
+        // empty
+        if (!lesson && !mark){
           cell.classList.add("tt-empty");
           cell.textContent = "—";
           grid.appendChild(cell);
           continue;
         }
 
-        // apply mark types
-        if (mark && mark.type === "event") cell.classList.add("tt-event");
-        if (mark && mark.type === "subst") cell.classList.add("tt-subst");
+        // determine state
+        let type = "normal";
+        if (mark?.type === "event") type = "event";
+        if (mark?.type === "subst") type = "subst";
+        if (mark?.type === "cancel") type = "cancel";
 
-        // optional tag
-        if (mark && mark.type){
+        if (type === "event") cell.classList.add("tt-event");
+        if (type === "subst") cell.classList.add("tt-subst");
+        if (type === "cancel") cell.classList.add("tt-cancel");
+
+        // add tag
+        if (type !== "normal"){
           const tag = document.createElement("div");
           tag.className = "tt-tag";
-          tag.textContent = mark.type === "event" ? "AKCE" : "SUPL";
+          tag.textContent = (type === "event") ? "AKCE" : (type === "subst") ? "SUPL" : "ODPADLO";
           cell.appendChild(tag);
         }
 
-        // content
-        if (mark && mark.type === "event"){
-          const subj = document.createElement("div");
-          subj.className = "tt-subj";
-          subj.textContent = mark.title || "Akce školy";
-          cell.appendChild(subj);
+        // apply subject color class (for normal lesson cells)
+        if (lesson?.color) cell.classList.add(subjClass(lesson.color));
 
-          const room = document.createElement("div");
-          room.className = "tt-room";
-          room.textContent = mark.room || "";
-          cell.appendChild(room);
-        } else {
-          const subj = document.createElement("div");
-          subj.className = "tt-subj";
-          subj.textContent = base ? base.subj : (mark.title || "—");
-          cell.appendChild(subj);
+        // mini row
+        const mini = document.createElement("div");
+        mini.className = "tt-mini";
+        const left = document.createElement("div");
+        left.textContent = CLASS_NAME;
+        const right = document.createElement("div");
+        right.className = "room";
+        right.textContent = lesson?.room || "";
+        mini.appendChild(left);
+        mini.appendChild(right);
+        cell.appendChild(mini);
 
-          const room = document.createElement("div");
-          room.className = "tt-room";
-          room.textContent = base && base.room ? base.room : "";
-          cell.appendChild(room);
-        }
+        // center subject
+        const subj = document.createElement("div");
+        subj.className = "tt-subj";
+        subj.textContent = (type === "event")
+          ? (mark.title || "AKCE")
+          : (lesson?.subj || "—");
+        cell.appendChild(subj);
 
-        if (mark && mark.note){
-          const note = document.createElement("div");
-          note.className = "tt-note";
-          note.textContent = mark.note;
-          cell.appendChild(note);
-        }
+        // teacher line
+        const tch = document.createElement("div");
+        tch.className = "tt-teacher";
+        tch.textContent = (type === "event")
+          ? ""
+          : (lesson?.teacher || "");
+        cell.appendChild(tch);
+
+        // tooltip data
+        const tipData = {
+          dayLabel: d.label,
+          dateLabel: d.date,
+          period: `${i+1}/${cols}`,
+          time: `${TIMES[i].start}–${TIMES[i].end}`,
+          cls: CLASS_NAME,
+          subj: (type === "event") ? (mark.title || "Akce školy") : (lesson?.subj || ""),
+          room: (type === "event") ? (mark.room || lesson?.room || "") : (lesson?.room || ""),
+          teacher: (type === "event") ? "" : (lesson?.teacher || ""),
+          type,
+          note: mark?.note || ""
+        };
+
+        bindTooltip(cell, tipData);
 
         grid.appendChild(cell);
       }
     }
-
-    $("ttUpdated").textContent = "Aktualizováno: " + formatDateCZ(new Date());
   }
 
   function boot(){
     initSettings();
-    renderTimetable();
+    render();
   }
   document.addEventListener("DOMContentLoaded", boot);
 </script>
